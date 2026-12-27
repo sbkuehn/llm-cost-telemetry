@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. This project follows
 semantic versioning.
 
+## [1.0.1]
+
+- Fixed the install. The package now maps to the flat `src/` folder, so
+  `pip install -e .` works from a fresh clone.
+- Corrected the clone address and file paths in the docs.
+
 ## [1.0.0]
 
 Initial release.

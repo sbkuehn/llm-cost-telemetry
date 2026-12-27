@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm-cost-telemetry"
-version = "1.0.0"
+version = "1.0.1"
 description = "Capture real token usage and estimated cost from Anthropic, OpenAI, and Google, and emit structured, attributable telemetry events."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -44,10 +44,11 @@ dev = ["pytest>=7.0", "python-dotenv>=1.0"]
 
 [project.urls]
 Homepage = "https://shankuehn.io"
-Repository = "https://github.com/shankuehn/llm-cost-telemetry"
+Repository = "https://github.com/sbkuehn/llm-cost-telemetry"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["llm_cost_telemetry"]
+package-dir = { "llm_cost_telemetry" = "src" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

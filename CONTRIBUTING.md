@@ -6,7 +6,7 @@ simple: keep it defensible to a practitioner reading the code.
 ## Getting set up
 
 ```bash
-git clone https://github.com/shankuehn/llm-cost-telemetry.git
+git clone https://github.com/sbkuehn/llm-cost-telemetry.git
 cd llm-cost-telemetry
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[all,dev]"

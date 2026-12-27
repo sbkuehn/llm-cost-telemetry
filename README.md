@@ -37,17 +37,17 @@ reconstruction from a rate card, which is why the field is named
 
 ## Repository layout
 
-- `src/llm_cost_telemetry/pricing.py` : single source of truth for per-MTok
+- `src/pricing.py` : single source of truth for per-MTok
   rates across all three providers, including Anthropic cache tiers and Gemini
   context-tier (over 200K) pricing. Update this one file when prices move.
-- `src/llm_cost_telemetry/telemetry.py` : provider-agnostic `UsageEvent`
+- `src/telemetry.py` : provider-agnostic `UsageEvent`
   dataclass plus `emit()` and `set_sink()`. Defaults to structured JSON on
   stdout; swap the sink for App Insights, OpenTelemetry, a queue, or a database.
-- `src/llm_cost_telemetry/anthropic_cost.py` : `tracked_message()` wraps
+- `src/anthropic_cost.py` : `tracked_message()` wraps
   `messages.create`, captures usage, emits an event.
-- `src/llm_cost_telemetry/openai_cost.py` : `tracked_completion()` wraps
+- `src/openai_cost.py` : `tracked_completion()` wraps
   `chat.completions.create`.
-- `src/llm_cost_telemetry/gemini_cost.py` : `tracked_generate()` wraps
+- `src/gemini_cost.py` : `tracked_generate()` wraps
   `models.generate_content` (current `google-genai` SDK).
 - `examples/` : runnable smoke tests per provider, plus `all_providers.py`
   which runs whichever providers you have keys for and prints a comparison.
@@ -66,7 +66,7 @@ You only install the SDK for the providers you actually call.
 ## Installation
 
 ```bash
-git clone https://github.com/shankuehn/llm-cost-telemetry.git
+git clone https://github.com/sbkuehn/llm-cost-telemetry.git
 cd llm-cost-telemetry
 python -m venv .venv
 source .venv/bin/activate           # Windows PowerShell: .venv\Scripts\Activate.ps1

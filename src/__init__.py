@@ -22,7 +22,7 @@ from .pricing import (
 )
 from .telemetry import UsageEvent, emit, set_sink
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "__version__",
