@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm-cost-telemetry"
-version = "1.0.1"
+version = "1.1.0"
 description = "Capture real token usage and estimated cost from Anthropic, OpenAI, and Google, and emit structured, attributable telemetry events."
 readme = "README.md"
 requires-python = ">=3.9"

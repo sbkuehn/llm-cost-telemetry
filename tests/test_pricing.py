@@ -9,7 +9,7 @@ network calls, so they cost nothing to run:
 
 Fake usage objects (SimpleNamespace) stand in for the provider SDK responses,
 so the provider SDKs do not need to be installed either. The expected dollar
-values below are computed by hand from the June 2026 rate tables in pricing.py.
+values below are computed by hand from the December 2026 rate tables in pricing.py.
 """
 
 from types import SimpleNamespace
@@ -32,6 +32,17 @@ def test_anthropic_opus_sums_four_buckets():
     )
     # 10k*5 + 2k*25 + 5k*6.25 + 50k*0.50, all /1e6
     assert claude_cost("claude-opus-4-8", usage) == pytest.approx(0.15625)
+
+
+def test_anthropic_opus_5_6_rates():
+    usage = SimpleNamespace(
+        input_tokens=10_000,
+        output_tokens=2_000,
+        cache_creation_input_tokens=5_000,
+        cache_read_input_tokens=50_000,
+    )
+    # 10k*4 + 2k*20 + 5k*5 + 50k*0.20, all /1e6
+    assert claude_cost("claude-opus-5-6", usage) == pytest.approx(0.115)
 
 
 def test_anthropic_sonnet_rates():
@@ -85,7 +96,7 @@ def test_gemini_pro_standard_tier_under_threshold():
         thoughts_token_count=0,
     )
     # 50k*2 + 1k*12, all /1e6
-    assert gemini_cost("gemini-3.1-pro", usage) == pytest.approx(0.112)
+    assert gemini_cost("gemini-3.1-pro-preview", usage) == pytest.approx(0.112)
 
 
 def test_gemini_pro_high_tier_over_threshold():
@@ -96,7 +107,7 @@ def test_gemini_pro_high_tier_over_threshold():
         thoughts_token_count=0,
     )
     # 250k*4 + 1k*18, all /1e6
-    assert gemini_cost("gemini-3.1-pro", usage) == pytest.approx(1.018)
+    assert gemini_cost("gemini-3.1-pro-preview", usage) == pytest.approx(1.018)
 
 
 def test_unknown_provider_raises():

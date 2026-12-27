@@ -37,9 +37,10 @@ except ImportError:  # SDK is an optional extra
 # =============================================================================
 # MODEL SELECTION   (change this one line to switch models)
 # =============================================================================
-MODEL = "claude-opus-4-8"          # current Anthropic flagship (Opus 4.8)
-# Other priced options: "claude-sonnet-4-6"  (balanced, cheaper)
+MODEL = "claude-opus-5-6"          # Claude Opus 5.6
+# Other priced options: "claude-sonnet-5-6"  (balanced, cheaper)
 #                       "claude-haiku-4-5"   (fastest, cheapest)
+#                       "claude-opus-4-8", "claude-sonnet-4-6"  (previous versions)
 # Rates for each live in pricing.py.
 # =============================================================================
 
@@ -65,7 +66,7 @@ def tracked_message(
     messages: list,
     *,
     model: str = MODEL,
-    max_tokens: int = 1024,
+    max_tokens: int = 2048,   # thinking counts toward this on newer models
     app: str = "unknown",
     environment: str = "dev",
     feature: str = "unknown",
@@ -139,4 +140,4 @@ if __name__ == "__main__":
         feature="explainer",
         team="platform",
     )
-    print("\nModel said:", resp.content[0].text)
+    print("\nModel said:", "".join(b.text for b in resp.content if b.type == "text"))

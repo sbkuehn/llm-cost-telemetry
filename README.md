@@ -179,14 +179,14 @@ client = anthropic.Anthropic()
 resp = tracked_message(
     client,
     messages=[{"role": "user", "content": "What changed in this contract draft?"}],
-    # model defaults to the flagship; override per call if you want another
+    # model defaults to MODEL in anthropic_cost.py; override per call if you want another
     app="contracts-app",
     environment="prod",
     feature="contract-diff",
     workflow_id="run-8f2a",          # ties multi-step agent runs together
     team="legal-eng",
 )
-print(resp.content[0].text)
+print("".join(b.text for b in resp.content if b.type == "text"))
 ```
 
 OpenAI and Gemini follow the same shape:
@@ -214,18 +214,18 @@ exercise them:
 
 ```python
 from llm_cost_telemetry.anthropic_cost import estimate_cost
-cost = estimate_cost("claude-opus-4-8", resp.usage)
+cost = estimate_cost("claude-opus-5-6", resp.usage)
 ```
 
 ## Switching models
 
 Each provider module has a highlighted `MODEL` constant near the top, defaulted
-to that provider's current flagship. Change that one line to switch the default
+to a high-end model. Change that one line to switch the default
 for everything, or pass `model=` per call to override.
 
-- `anthropic_cost.py` defaults to `claude-opus-4-8`
+- `anthropic_cost.py` defaults to `claude-opus-5-6`
 - `openai_cost.py` defaults to `gpt-5.5`
-- `gemini_cost.py` defaults to `gemini-3.1-pro`
+- `gemini_cost.py` defaults to `gemini-3.1-pro-preview`
 
 Every model in the default list (and several cheaper alternatives) has rates in
 `pricing.py`. If you pass a model that is not in the table, you get a clear
@@ -302,7 +302,7 @@ unit-economics conversation finance actually wants to have.
 
 ## Maintaining the pricing tables
 
-Rates in `pricing.py` were verified June 2026 and the date lives in
+Rates in `pricing.py` were verified December 2026 and the date lives in
 `PRICING_VERIFIED`. Provider pricing changes often, so treat that file as living
 config:
 

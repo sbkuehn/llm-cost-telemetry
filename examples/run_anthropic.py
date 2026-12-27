@@ -30,7 +30,7 @@ def main() -> None:
         feature="explainer",
         team="platform",
     )
-    print("\nModel said:", resp.content[0].text)
+    print("\nModel said:", "".join(b.text for b in resp.content if b.type == "text"))
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ pricing.py
 Single source of truth for per-token pricing across Anthropic, OpenAI, and Google.
 
 All prices are USD per 1,000,000 tokens (per MTok).
-Verified June 2026. Prices change often. Check the provider pages before you
+Verified December 2026. Prices change often. Check the provider pages before you
 bill anything to anyone:
 
   Anthropic: https://www.anthropic.com/pricing
@@ -12,7 +12,7 @@ bill anything to anyone:
   Google:    https://ai.google.dev/gemini-api/docs/pricing
 
 Cost levers worth knowing:
-  * Cache reads are roughly 0.1x input across all three providers.
+  * Cache reads cost 0.05x to 0.1x input, depending on the model.
   * Anthropic separates cache *write* (5-minute vs 1-hour) from cache *read*.
   * OpenAI and Gemini report cached tokens as a SUBSET of input tokens, so you
     subtract cached from input before pricing the rest.
@@ -25,7 +25,7 @@ Cost levers worth knowing:
 from typing import Optional
 
 # Update this when you refresh the tables below.
-PRICING_VERIFIED = "2026-06"
+PRICING_VERIFIED = "2026-12"
 
 
 # Anthropic (Claude)
@@ -33,6 +33,20 @@ PRICING_VERIFIED = "2026-06"
 # buckets are summed (not subtracted). cache_write_5m is the 5-minute TTL rate
 # (1.25x input); cache_write_1h is 2x input if you use longer caching.
 ANTHROPIC_PRICING = {
+    "claude-opus-5-6": {
+        "input": 4.00,
+        "output": 20.00,
+        "cache_write_5m": 5.00,   # 1.25x input
+        "cache_write_1h": 8.00,   # 2x input
+        "cache_read": 0.20,       # 0.05x input
+    },
+    "claude-sonnet-5-6": {
+        "input": 2.00,
+        "output": 10.00,
+        "cache_write_5m": 2.50,
+        "cache_write_1h": 4.00,
+        "cache_read": 0.10,
+    },
     "claude-opus-4-8": {
         "input": 5.00,
         "output": 25.00,
@@ -60,6 +74,9 @@ ANTHROPIC_PRICING = {
 # OpenAI (ChatGPT / GPT)
 # prompt_tokens INCLUDES cached tokens. cached_input is the rate for the cached
 # subset (0.1x input). Reasoning tokens are already inside completion_tokens.
+# GPT-6 models aren't listed yet. They also bill for cache writes, which
+# estimate_cost in openai_cost.py doesn't count.
+# Rates below are for prompts up to 272K tokens. GPT-5.5 and GPT-5.4 cost more past that.
 OPENAI_PRICING = {
     "gpt-5.5": {
         "input": 5.00,
@@ -71,7 +88,7 @@ OPENAI_PRICING = {
         "output": 15.00,
         "cached_input": 0.25,
     },
-    "gpt-5.4-nano": {
+    "gpt-5.4-nano": {             # shuts down April 1, 2027
         "input": 0.20,
         "output": 1.25,
         "cached_input": 0.02,
@@ -90,16 +107,7 @@ OPENAI_PRICING = {
 # Pro models use context-tier pricing: rates step up past context_threshold
 # tokens of input. Models without "context_threshold" are flat-rate.
 GEMINI_PRICING = {
-    "gemini-3.1-pro": {
-        "input": 2.00,
-        "output": 12.00,
-        "cached_input": 0.20,
-        "context_threshold": 200_000,
-        "input_high": 4.00,
-        "output_high": 18.00,
-        "cached_input_high": 0.40,
-    },
-    "gemini-3-pro": {
+    "gemini-3.1-pro-preview": {
         "input": 2.00,
         "output": 12.00,
         "cached_input": 0.20,
@@ -113,12 +121,12 @@ GEMINI_PRICING = {
         "output": 9.00,
         "cached_input": 0.15,
     },
-    "gemini-3-flash": {
+    "gemini-3-flash-preview": {
         "input": 0.50,
         "output": 3.00,
         "cached_input": 0.05,
     },
-    "gemini-3.1-flash-lite": {
+    "gemini-3.1-flash-lite": {    # can shut down from May 7, 2027
         "input": 0.25,
         "output": 1.50,
         "cached_input": 0.025,

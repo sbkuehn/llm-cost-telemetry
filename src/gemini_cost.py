@@ -45,10 +45,10 @@ except ImportError:  # SDK is an optional extra
 # =============================================================================
 # MODEL SELECTION   (change this one line to switch models)
 # =============================================================================
-MODEL = "gemini-3.1-pro"           # current Gemini flagship (3.1 Pro, tiered >200K)
+MODEL = "gemini-3.1-pro-preview"   # Gemini 3.1 Pro (tiered >200K)
 # Other priced options: "gemini-3.5-flash"       (balanced, cheaper)
-#                       "gemini-3-flash"          (cheaper still)
-#                       "gemini-3.1-flash-lite"   (cheapest, routing/extraction)
+#                       "gemini-3-flash-preview"  (cheaper still)
+#                       "gemini-3.1-flash-lite"   (cheapest, can shut down from May 7, 2027)
 # Rates for each live in pricing.py.
 # =============================================================================
 
