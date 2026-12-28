@@ -38,9 +38,9 @@ except ImportError:  # SDK is an optional extra
 # =============================================================================
 # MODEL SELECTION   (change this one line to switch models)
 # =============================================================================
-MODEL = "gpt-5.5"                  # current OpenAI flagship (GPT-5.5)
+MODEL = "gpt-5.5"                  # GPT-6 models need cache write pricing first, see pricing.py
 # Other priced options: "gpt-5.4"       (balanced, cheaper)
-#                       "gpt-5.4-nano"  (cheapest, routing/extraction)
+#                       "gpt-5.4-nano"  (cheapest, shuts down April 1, 2027)
 #                       "gpt-5.2"
 # Rates for each live in pricing.py.
 # =============================================================================

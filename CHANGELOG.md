@@ -3,6 +3,15 @@
 All notable changes to this project are documented here. This project follows
 semantic versioning.
 
+## [1.1.0]
+
+- Fixed the Gemini model names. `gemini-3.1-pro` is now `gemini-3.1-pro-preview`,
+  plus `gemini-3-flash` is now `gemini-3-flash-preview`.
+- Removed `gemini-3-pro`, which Google shut down in March 2026.
+- Added Claude Opus 5.6 (the new default) plus Claude Sonnet 5.6.
+- Marked the two models with announced shutdown dates.
+- Checked the rates in December 2026.
+
 ## [1.0.1]
 
 - Fixed the install. The package now maps to the flat `src/` folder, so
