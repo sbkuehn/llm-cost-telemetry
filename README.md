@@ -11,7 +11,10 @@ that closes that gap.
 
 Companion code for the post **Your LLM Has a Spending Problem: How Prompts,
 Context Windows, and Agent Loops Quietly Torch Your Budget** on
-[shankuehn.io](https://www.shankuehn.io/post/your-llm-has-a-spending-problem-how-prompts-context-windows-and-agent-loops-quietly-torch-your-b).
+[wrongroadsworthtaking.com](https://wrongroadsworthtaking.com/post/your-llm-has-a-spending-problem-how-prompts-context-windows-and-agent-loops-quietly-torch-your-b/).
+
+Also used in
+[Meeting Your Cost Personality Before the Invoice Does](https://wrongroadsworthtaking.com/post/meeting-your-cost-personality-before-the-invoice-does/).
 
 Author: Shannon Eldridge-Kuehn
 (c) July 2026

@@ -43,7 +43,7 @@ all = ["anthropic>=0.40.0", "openai>=1.50.0", "google-genai>=1.0.0"]
 dev = ["pytest>=7.0", "python-dotenv>=1.0"]
 
 [project.urls]
-Homepage = "https://shankuehn.io"
+Homepage = "https://wrongroadsworthtaking.com"
 Repository = "https://github.com/sbkuehn/llm-cost-telemetry"
 
 [tool.setuptools]
